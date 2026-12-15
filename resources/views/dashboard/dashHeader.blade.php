@@ -219,6 +219,40 @@
         </ul>
       </li>
 
+        <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#trms-nav" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-clipboard-data"></i><span>TRMS</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="trms-nav" class="nav-content collapse" data-bs-parent="#sidebar-nav">
+          <li>
+            <a href="{{ route('dashboard.trms.index') }}">
+              <i class="bi bi-circle"></i><span>Registrations</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ route('dashboard.trms.proposed-titles.import.form') }}">
+              <i class="bi bi-circle"></i><span>Import Proposed Titles</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link collapsed" data-bs-toggle="collapse" data-bs-target="#trms-analysis-nav" href="#">
+              <i class="bi bi-circle"></i><span>Analysis</span><i class="bi bi-chevron-down ms-auto fs-5"></i>
+            </a>
+            <ul id="trms-analysis-nav" class="nav-content collapse ps-4">
+              <li><a href="{{ route('dashboard.trms.analysis.province') }}"><i class="bi bi-circle"></i><span>Province</span></a></li>
+              <li><a href="{{ route('dashboard.trms.analysis.academic') }}"><i class="bi bi-circle"></i><span>Academic</span></a></li>
+              <li><a href="{{ route('dashboard.trms.analysis.institutional') }}"><i class="bi bi-circle"></i><span>Institutional</span></a></li>
+              <li><a href="{{ route('dashboard.trms.analysis.thematic') }}"><i class="bi bi-circle"></i><span>Thematic</span></a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="{{ route('dashboard.trms.backup.index') }}">
+              <i class="bi bi-circle"></i><span>Backup &amp; Restore</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
       <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#icons-nav" data-bs-toggle="collapse" href="#">
           <i class="bi bi-list"></i><span>Others</span><i class="bi bi-chevron-down ms-auto"></i>

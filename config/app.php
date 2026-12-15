@@ -78,6 +78,15 @@ return [
     |
     */
 
+    'supported_locales' => [
+        'en' => ['name' => 'English', 'native' => 'English', 'dir' => 'ltr'],
+        'ps' => ['name' => 'Pashto',  'native' => 'پښتو',    'dir' => 'rtl'],
+        'fa' => ['name' => 'Dari',    'native' => 'دری',      'dir' => 'rtl'],
+        'ar' => ['name' => 'Arabic',  'native' => 'العربية',  'dir' => 'rtl'],
+    ],
+
+    'rtl_locales' => ['ps', 'fa', 'ar'],
+
     'locale' => env('APP_LOCALE', 'en'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),

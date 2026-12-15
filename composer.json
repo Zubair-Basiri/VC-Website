@@ -9,6 +9,8 @@
         "laravel/framework": "^11.0",
         "laravel/tinker": "^2.9",
         "mews/purifier": "^3.4",
+        "mpdf/mpdf": "^8.3",
+        "phpoffice/phpword": "^1.4",
         "umpirsky/country-list": "^2.0"
     },
     "require-dev": {

@@ -1351,3 +1351,32 @@ h1, h2, h3, h4, h5,
         hr {
             margin: 0.5rem 0;
         }
+
+@media (min-width: 992px) {
+    .site-navbar .site-navigation .site-menu {
+        display: flex !important;
+        flex-wrap: nowrap; 
+        align-items: center;
+        white-space: nowrap;
+    }
+
+    .site-navbar .site-navigation .site-menu > li {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .site-navbar .site-navigation .site-menu > li > a {
+        padding: 20px 8px; 
+        font-size: 0.9rem; 
+        white-space: nowrap;
+    }
+
+    .site-navbar .site-navigation .site-menu .has-children > a {
+        padding-right: 20px;
+    }
+}
+
+.site-logo img {
+    max-height: 70px;
+    width: auto;
+}

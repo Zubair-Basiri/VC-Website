@@ -41,6 +41,8 @@ use App\Http\Controllers\Dashboard\Resource\AllPoliciesController;
 use App\Http\Controllers\Dashboard\Resource\FreeDatabasesController;
 use App\Models\Achievement;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Website\LanguageController;
+use App\Http\Controllers\Website\TrmsController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -203,5 +205,72 @@ Route::middleware(['auth'])->group(function () {
     //Video
     Route::get('/video', [VideoController::class, 'index'])->name('video.index');
     Route::post('/video', [VideoController::class, 'store'])->name('video.store');
+    
+                /* ═══════════════ TRMS — Dashboard ═══════════════ */
 
+    Route::prefix('dashboard/trms')
+        ->name('dashboard.trms.')
+        ->controller(\App\Http\Controllers\Dashboard\Trms\RegistrationController::class)
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('{registration}', 'show')->whereNumber('registration')->name('show');
+            Route::put('{registration}/review', 'updateReview')->whereNumber('registration')->name('review.update');
+        });
+
+    Route::prefix('dashboard/trms/analysis')
+        ->name('dashboard.trms.analysis.')
+        ->controller(\App\Http\Controllers\Dashboard\Trms\AnalysisController::class)
+        ->group(function () {
+            Route::get('province',      'province')->name('province');
+            Route::get('academic',      'academic')->name('academic');
+            Route::get('institutional', 'institutional')->name('institutional');
+            Route::get('thematic',      'thematic')->name('thematic');
+        });
+
+    Route::prefix('dashboard/trms/pdf')
+        ->name('dashboard.trms.pdf.')
+        ->controller(\App\Http\Controllers\Dashboard\Trms\PdfExportController::class)
+        ->group(function () {
+            Route::get('province/{lang?}',      'province')->name('province');
+            Route::get('academic/{lang?}',      'academic')->name('academic');
+            Route::get('institutional/{lang?}', 'institutional')->name('institutional');
+            Route::get('thematic/{lang?}',      'thematic')->name('thematic');
+        });
+
+    Route::prefix('dashboard/trms/proposed-titles')
+        ->name('dashboard.trms.proposed-titles.')
+        ->controller(\App\Http\Controllers\Dashboard\Trms\ProposedTitlesImportController::class)
+        ->group(function () {
+            Route::get('import',  'showForm')->name('import.form');
+            Route::post('import', 'handleUpload')->name('import.upload');
+        });
+
+    Route::prefix('dashboard/trms/backup')
+        ->name('dashboard.trms.backup.')
+        ->controller(\App\Http\Controllers\Dashboard\Trms\BackupController::class)
+        ->group(function () {
+            Route::get('/',         'index')->name('index');
+            Route::get('download',  'download')->name('download');
+            Route::post('restore',  'restore')->name('restore');
+        });
+
+});
+
+Route::get('language/{locale}', [LanguageController::class, 'switch'])->name('language.switch');
+
+Route::prefix('trms')->name('trms.')->controller(TrmsController::class)->group(function () {
+    Route::get('/',           'home')->name('home');
+    Route::get('register',    'register')->name('register');
+    Route::post('register',   'store')->name('register.store');
+    Route::get('titles',      'find')->name('find');
+    Route::get('status',      'status')->name('status');
+    Route::get('proposed-titles', [\App\Http\Controllers\Website\ProposedTitleController::class, 'index'])
+        ->name('proposed-titles');
+
+    Route::prefix('analysis')->name('')->group(function () {
+        Route::get('province',      'province')->name('province');
+        Route::get('academic',      'academic')->name('academic');
+        Route::get('institutional', 'institutional')->name('institutional');
+        Route::get('thematic',      'thematic')->name('thematic');
+    });
 });
